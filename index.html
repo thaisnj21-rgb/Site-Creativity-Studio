@@ -51,6 +51,39 @@ a{color:inherit}
 
 <main id="inicio">
 <style>
+.virada{position:relative;overflow:hidden;background:#231F1C;color:var(--off);padding:clamp(28px,3.4vw,48px) var(--g) clamp(36px,4vw,56px)}
+.virada .ceu{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.virada .wrap{position:relative}
+.n27{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:min(35vw,54vh,500px);line-height:.74;letter-spacing:0}
+.n27 span{display:block;height:.74em;line-height:.76em}
+.n27 svg{width:.86em;height:.86em;margin:-.06em;overflow:visible}
+.raio{stroke-dasharray:1;animation:raio 6s cubic-bezier(.16,.8,.3,1) infinite}
+.ponto{animation:ponto 6s ease-out infinite}
+@keyframes raio{0%{stroke-dashoffset:1}16%,86%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ponto{0%,10%{opacity:0}22%,86%{opacity:1}100%{opacity:0}}
+.n27 .raio{animation:abre 1.5s cubic-bezier(.16,.8,.3,1) both}.n27 .ponto{animation:acende .8s 1s ease-out both}
+@keyframes abre{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes acende{from{opacity:0}}
+.oferta{display:grid;grid-template-columns:1fr auto;gap:24px 64px;align-items:end;margin-top:clamp(26px,3vw,44px)}
+.oferta h2{color:var(--off);font-size:clamp(30px,3.7vw,50px)}
+.oferta p{margin-top:12px;font-size:17px;max-width:46ch}
+.cta{display:flex;align-items:center;gap:30px}
+.ate{font-weight:700;font-size:17px;line-height:1.2;white-space:nowrap}.ate b{display:block;font-size:clamp(50px,4.9vw,68px);line-height:1;letter-spacing:-.035em;color:#E3B98F}
+.falta{display:inline-block;margin-bottom:14px;padding:7px 16px;border-radius:99px;background:var(--terracota);color:#fff;font-weight:700;font-size:15px;line-height:1.3}
+@media(max-width:600px){.n27{display:grid;grid-template-columns:auto auto;justify-content:space-between;row-gap:.09em;font-size:58vw}.n27 span:last-child{justify-self:center}.virada .ceu{display:none}}
+@media(max-width:860px){.oferta{grid-template-columns:1fr}.cta{justify-content:space-between;gap:16px}.cta .btn{flex:1;padding-inline:14px}.ate b{font-size:44px}}
+</style>
+<section class="virada esc" id="promocao" aria-label="Promoção de Ano Novo">
+  <svg class="ceu" id="ceu" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="n27" role="img" aria-label="2027"><span aria-hidden="true">2</span><svg id="zero" viewBox="-100 -100 200 200" fill="none" aria-hidden="true"></svg><span aria-hidden="true">2</span><span aria-hidden="true">7</span></div>
+    <div class="oferta">
+      <div><span class="falta" id="falta">Promoção de Ano Novo</span><h2 id="vt">Contrate em 2026, comece em 2027.</h2><p id="vp">Desconto em todos os pacotes de identidade visual. Reserve com 50% de entrada até 31 de dezembro.</p></div>
+      <div class="cta"><p class="ate" id="ate">até<b>R$&nbsp;130</b>de desconto</p><a class="btn claro" id="vb" data-w="Olá, Thaís! Vim pelo site e quero aproveitar a Promoção de Ano Novo.">Garantir meu desconto</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
 .hero{display:grid;grid-template-columns:1fr 1fr;background:var(--terracota);color:var(--off)}
 .hero>div:first-child{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,6vw,88px) clamp(24px,4.5vw,72px) clamp(48px,6vw,88px) max(var(--g),calc((100vw - 1240px)/2))}
 .hero h1{font-size:clamp(33px,4.1vw,58px)}
@@ -74,65 +107,6 @@ a{color:inherit}
     <figure><img src="img/brigart-caixa.webp" width="1122" height="1402" alt="Caixa de brigadeiros da Brigart Confeitaria"></figure>
     <figure><img src="img/arlua-colar.webp" width="1080" height="1350" alt="Colar dourado no cartão da Arlua Acessórios"></figure>
     <div class="selo"><img src="img/submarca-claro.png" width="465" height="500" alt="Submarca Creativity Studio de Designers"></div>
-  </div>
-</section>
-
-<style>
-.promo{position:relative;overflow:hidden;background:var(--oliva);color:#fff}
-.promo .fogos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.fogos g{transform-box:fill-box;transform-origin:center;animation:abre 5s ease-out infinite}
-.fogos g:nth-child(2){animation-delay:-1.4s}.fogos g:nth-child(3){animation-delay:-2.7s}.fogos g:nth-child(4){animation-delay:-3.8s}
-@keyframes abre{0%{scale:.35;opacity:0}22%,72%{scale:1;opacity:1}100%{scale:1.08;opacity:.0}}
-@media(prefers-reduced-motion:reduce){.fogos g{opacity:1}}
-.promo .wrap{position:relative;display:grid;grid-template-columns:1fr minmax(0,520px);gap:clamp(32px,5vw,72px);align-items:center}
-.promo h2{color:#fff}
-.tag{display:inline-block;margin-bottom:20px;padding:8px 20px;border-radius:99px;background:var(--terracota);color:#fff;font-weight:700;font-size:16px;line-height:1.3}
-.off{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;margin:26px 0 2px;font-weight:700;font-size:clamp(24px,2.6vw,32px);line-height:1}
-.off b{font-size:clamp(64px,8.6vw,112px);letter-spacing:-.04em}
-.promo .g{font-size:20px;font-weight:700;line-height:1.4}
-.painel{background:var(--off);color:var(--ink);padding:clamp(22px,3vw,36px)}
-.painel table{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}
-.painel th{text-align:left;font-weight:700}.painel td,.painel thead th+th{text-align:right;white-space:nowrap}
-.painel thead th{font-size:14px;padding-bottom:10px}
-.painel tbody tr{border-top:1px solid var(--nude)}.painel tbody th,.painel tbody td{padding:13px 0}
-.painel td:last-child{font-size:20px;font-weight:700;color:var(--terracota)}
-.painel .btn{width:100%;margin-top:20px}.painel small{display:block;margin-top:14px;font-size:14px;line-height:1.5}
-.mimos li{padding:18px 0;border-top:1px solid var(--nude)}.mimos li:first-child{border:0;padding-top:0}.mimos b{display:block;font-size:22px;color:var(--terracota)}
-@media(max-width:860px){.promo .wrap{grid-template-columns:1fr}.fogos g:nth-child(2),.fogos g:nth-child(4){display:none}}
-</style>
-<section class="promo band esc" id="promocao" aria-label="Promoção de Ano Novo">
-  <svg class="fogos" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" id="fogos"></svg>
-
-  <div class="wrap" id="p-virada">
-    <div>
-      <span class="tag">Promoção de Ano Novo</span>
-      <h2>Contrate em 2026, comece em 2027.</h2>
-      <p class="off">até <b>R$&nbsp;130</b> off</p>
-      <p class="g">em todos os pacotes de identidade visual, até 31 de dezembro.</p>
-    </div>
-    <div class="painel">
-      <table><thead><tr><th scope="col">Pacote</th><th scope="col">De</th><th scope="col">Por</th></tr></thead><tbody id="tab"></tbody></table>
-      <a class="btn terra" data-w="Olá, Thaís! Vim pelo site e quero aproveitar a Promoção de Ano Novo.">Garantir meu desconto</a>
-      <small>Reserve com 50% de entrada até 31/12. Sua marca nasce em janeiro.</small>
-    </div>
-  </div>
-
-  <div class="wrap" id="p-ano" hidden>
-    <div>
-      <span class="tag">Promoção de Ano Novo</span>
-      <h2>Ano novo, marca nova.</h2>
-      <p class="g" style="margin-top:22px;max-width:26em">Feche a sua identidade visual de 1 a 15 de janeiro e escolha um presente.</p>
-    </div>
-    <div class="painel">
-      <ul class="mimos"><li><b>Naming</b>Até 10 opções de nome para escolher.</li><li><b>Lançamento</b>3 stories prontos para apresentar a marca.</li></ul>
-      <a class="btn terra" data-w="Olá, Thaís! Vim pelo site e quero a Promoção de Ano Novo com presente.">Quero o meu presente</a>
-      <small>Identidade visual a partir de R$ 280.</small>
-    </div>
-  </div>
-
-  <div class="wrap" id="p-agenda" hidden>
-    <div><span class="tag">Agenda 2027</span><h2>A agenda de 2027 está aberta.</h2></div>
-    <div class="painel"><p>Trabalho por agendamento. Escolha o seu pacote e reserve a sua data com 50% de entrada.</p><a class="btn terra" data-w="Olá, Thaís! Vim pelo site e quero reservar uma data na agenda de 2027.">Reservar a minha data</a></div>
   </div>
 </section>
 
@@ -291,10 +265,12 @@ const PROJETOS=[
 /* =============================== */
 const $=id=>document.getElementById(id), agora=Date.now();
 const fase=agora<Date.parse(FIM_VIRADA)?'virada':agora<Date.parse(FIM_ANO)?'ano':'agenda', promo=fase==='virada';
-for(const f of ['virada','ano','agenda'])$('p-'+f).hidden=f!==fase;
-if(fase==='agenda')$('promocao').setAttribute('aria-label','Agenda 2027');
+if(promo){const d=Math.floor((Date.parse(FIM_VIRADA)-agora)/864e5);$('falta').textContent='Promoção de Ano Novo: '+(d>1?`faltam ${d} dias`:d?'falta 1 dia':'último dia')}
+else{const [tag,t,p,b,w]=fase==='ano'
+ ?['Promoção de Ano Novo','Ano novo, marca nova.','Feche a sua identidade visual de 1 a 15 de janeiro e escolha um presente: Naming, com até 10 opções de nome, ou 3 stories prontos para lançar a marca.','Quero o meu presente','Olá, Thaís! Vim pelo site e quero a Promoção de Ano Novo com presente.']
+ :['Agenda 2027','A agenda de 2027 está aberta.','Trabalho por agendamento. Escolha o seu pacote e reserve a sua data com 50% de entrada.','Reservar a minha data','Olá, Thaís! Vim pelo site e quero reservar uma data na agenda de 2027.'];
+$('falta').textContent=tag;$('vt').textContent=t;$('vp').textContent=p;$('vb').textContent=b;$('vb').dataset.w=w;$('ate').hidden=true;$('promocao').setAttribute('aria-label',tag)}
 const rs=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0});
-$('tab').innerHTML=PACOTES.map(p=>`<tr><th scope="row">${p.n}</th><td><s>${rs(p.de)}</s></td><td>${rs(p.por)}</td></tr>`).join('');
 $('pks').innerHTML=PACOTES.map(p=>{const v=promo?p.por:p.de;return `<article class="pk${p.top?' d esc':p.verde?' v esc':''}">${p.top?'<span class="sel">Mais completo</span>':''}<h3>${p.n}</h3><p class="ds">${p.ds}</p>
 <p class="de">${promo?`de <s>${rs(p.de)}</s> por`:'Investimento'}</p><p class="pr">${rs(v)}</p><p class="en">entrada de ${rs(v/2)}</p>
 <ul>${[...LOGOS,...p.i,...FINAL].map(x=>`<li>${x}</li>`).join('')}</ul><p class="bn"><b>Bônus:</b> 5 capas para Destaques do Instagram e marca d’água</p>
@@ -311,8 +287,11 @@ const DESTAQUE=`<figure class="dip larga"><div class="trio">
 $('proj').innerHTML=DESTAQUE+PROJETOS.map(([n,s,a,b,d])=>`<figure class="dip"><div class="par">${[[a,'identidade visual'],[b,d]].map(([f,t])=>`<button type="button" aria-label="Ampliar ${n}: ${t}"><img src="img/${f}.webp" width="1080" height="1350" loading="lazy" alt="${n}: ${t}"></button>`).join('')}</div><figcaption><b>${n}</b>${s}</figcaption></figure>`).join('')
 +`<div class="vez${PROJETOS.length%2?'':' larga'}"><p>A próxima marca aqui pode ser a sua.</p><a class="btn terra" data-w="Olá, Thaís! Vi os projetos no site e quero criar a minha marca.">Começar a minha</a></div>`;
 for(const a of document.querySelectorAll('[data-w]')){a.href='https://wa.me/5575982447993?text='+encodeURIComponent(a.dataset.w);a.target='_blank';a.rel='noopener'}
-/* fogos */
-$('fogos').innerHTML=[[70,80,118,'#EDE6D0',24],[760,90,86,'#E3C39E',18],[1390,520,150,'#E3C39E',24],[560,590,84,'#EDE6D0',20]].map(([x,y,r,c,n])=>`<g stroke="${c}" stroke-linecap="round" stroke-width="${r*.02+.4}">${Array.from({length:n},(_,k)=>{const t=k*2*Math.PI/n,C=Math.cos(t),S=Math.sin(t),q=d=>`${(x+C*d).toFixed(1)} ${(y+S*d).toFixed(1)}`;return `<path d="M${q(r*.28)}L${q(r*.82)}"/><path stroke-width="${r*.055}" d="M${q(r)}L${q(r+.1)}"/>`}).join('')}</g>`).join('');
+/* fogos: raios [de, até, cor, espessura] e pontos na ponta */
+const fogo=(x,y,R,n,cores,dl)=>Array.from({length:n},(_,k)=>{const t=k*2*Math.PI/n,C=Math.cos(t),S=Math.sin(t),l=k%2,c=cores[k%cores.length],q=d=>`${(x+C*d*R).toFixed(1)} ${(y+S*d*R).toFixed(1)}`,at=dl===null?'':` style="animation-delay:${dl}s"`;
+return `<path class="raio"${at} pathLength="1" stroke="${c}" stroke-linecap="round" stroke-width="${(R*.032).toFixed(2)}" d="M${q(l?.5:.42)}L${q(l?.76:.88)}"/><circle class="ponto"${at} fill="${c}" cx="${(x+C*R*(l?.87:.98)).toFixed(1)}" cy="${(y+S*R*(l?.87:.98)).toFixed(1)}" r="${(R*.026).toFixed(2)}"/>`}).join('');
+$('zero').innerHTML=fogo(0,0,98,40,['#EDE6D0','#C9684A','#E3B98F','#9AA36A'],null);
+$('ceu').innerHTML=[[14,250,150,28,['#79804F'],-1],[1420,130,170,32,['#BF936F'],-3.4]].map(([x,y,R,n,c,d])=>`<g opacity=".55">${fogo(x,y,R,n,c,d)}</g>`).join('');
 /* ampliar */
 const zv=$('zvid');let mini;
 $('proj').onclick=e=>{const b=e.target.closest('button'),i=b?.querySelector('img'),m=b?.querySelector('video');if(!i&&!m)return;
