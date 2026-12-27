@@ -300,8 +300,12 @@ const PACOTES=[
  {n:'Presença',de:727,por:627,ds:'Identidade visual completa com presença digital pronta: biolink e cardápio para vender desde o primeiro dia.',i:['Paleta de cores','Tipografia','Cartão de visita','Biolink personalizado','Cardápio digital']},
  {n:'Máximo',de:927,por:797,top:1,ds:'Identidade completa, papelaria completa, biolink e cardápio. Tudo o que a sua marca precisa para começar grande.',i:['Paleta de cores','Tipografia','Papelaria completa','Biolink personalizado','Cardápio digital']}
 ];
+/* projetos com vídeo: nome, segmento, imagem 1, imagem 2, descrição da imagem 2, vídeo (arquivo .mp4 e capa em img/) */
+const COM_VIDEO=[
+ ['Brigart','Confeitaria','brigart-marca','brigart-caixa','caixa de brigadeiros','brigart'],
+ ['Arlua','Acessórios','arlua-marca','arlua-colar','cartão com colar dourado','arlua']
+];
 const PROJETOS=[
- ['Arlua','Acessórios','arlua-marca','arlua-colar','cartão com colar dourado'],
  ['Tia Lucia','Doces e salgados','tialucia-marca','tialucia-avental','avental marrom e mostarda'],
  ['Doce Essência','Confeitaria','doceessencia-marca','doceessencia-papelaria','envelope, etiqueta, adesivo e bloco'],
  ['Mari Pâtisserie','A arte da doçura','mari-marca','mari-caneca','caneca rosa']
@@ -321,14 +325,13 @@ const DESTAQUE=`<figure class="dip larga"><div class="trio">
 <button type="button" class="m" aria-label="Ampliar Mela Gelato: identidade visual"><img src="img/mela-marca.webp" width="1200" height="1600" loading="lazy" alt="Mela Gelato: logotipo, símbolo de maçã, selo e avental laranja"></button>
 <button type="button" class="c" aria-label="Ampliar Mela Gelato: colheres"><img src="img/mela-colher.webp" width="1491" height="1055" loading="lazy" alt="Mela Gelato: colheres verdes com o logotipo, gelato de laranja e pote ao fundo"></button>
 <button type="button" class="v" aria-label="Assistir ao motion da Mela Gelato com som"><video data-n="Mela Gelato" src="mela-gelato.mp4" poster="img/mela-capa.webp" width="720" height="1280" muted loop playsinline preload="none"></video><span>Ver com som</span></button>
-</div><figcaption><b>Mela Gelato</b>Gelateria</figcaption></figure>
-<figure class="dip larga"><div class="trio b">
-<button type="button" class="m" aria-label="Ampliar Brigart: identidade visual"><img src="img/brigart-marca.webp" width="1200" height="1500" loading="lazy" alt="Brigart: identidade visual"></button>
-<button type="button" class="c" aria-label="Ampliar Brigart: caixa de brigadeiros"><img src="img/brigart-caixa.webp" width="1122" height="1402" loading="lazy" alt="Brigart: caixa de brigadeiros"></button>
-<button type="button" class="v" aria-label="Assistir ao motion da Brigart com som"><video data-n="Brigart" src="brigart.mp4" poster="img/brigart-capa.webp" width="720" height="1280" muted loop playsinline preload="none"></video><span>Ver com som</span></button>
-</div><figcaption><b>Brigart</b>Confeitaria</figcaption></figure>`;
+</div><figcaption><b>Mela Gelato</b>Gelateria</figcaption></figure>`+COM_VIDEO.map(([n,g,a,b,d,v])=>`<figure class="dip larga"><div class="trio b">
+<button type="button" class="m" aria-label="Ampliar ${n}: identidade visual"><img src="img/${a}.webp" width="1080" height="1350" loading="lazy" alt="${n}: identidade visual"></button>
+<button type="button" class="c" aria-label="Ampliar ${n}: ${d}"><img src="img/${b}.webp" width="1080" height="1350" loading="lazy" alt="${n}: ${d}"></button>
+<button type="button" class="v" aria-label="Assistir ao motion da ${n} com som"><video data-n="${n}" src="${v}.mp4" poster="img/${v}-capa.webp" width="720" height="1280" muted loop playsinline preload="none"></video><span>Ver com som</span></button>
+</div><figcaption><b>${n}</b>${g}</figcaption></figure>`).join('');
 $('proj').innerHTML=DESTAQUE+PROJETOS.map(([n,s,a,b,d])=>`<figure class="dip"><div class="par">${[[a,'identidade visual'],[b,d]].map(([f,t])=>`<button type="button" aria-label="Ampliar ${n}: ${t}"><img src="img/${f}.webp" width="1080" height="1350" loading="lazy" alt="${n}: ${t}"></button>`).join('')}</div><figcaption><b>${n}</b>${s}</figcaption></figure>`).join('')
-+`<div class="vez larga"><p>A próxima marca aqui pode ser a sua.</p><a class="btn terra" data-w="Olá, Thaís! Vi os projetos no site e quero criar a minha marca.">Começar a minha</a></div>`;
++`<div class="vez${PROJETOS.length%2?'':' larga'}"><p>A próxima marca aqui pode ser a sua.</p><a class="btn terra" data-w="Olá, Thaís! Vi os projetos no site e quero criar a minha marca.">Começar a minha</a></div>`;
 for(const a of document.querySelectorAll('[data-w]')){a.href='https://wa.me/5575982447993?text='+encodeURIComponent(a.dataset.w);a.target='_blank';a.rel='noopener'}
 /* fogos */
 $('fogos').innerHTML=[[70,80,118,'#EDE6D0',24],[760,90,86,'#E3C39E',18],[1390,520,150,'#E3C39E',24],[560,590,84,'#EDE6D0',20]].map(([x,y,r,c,n])=>`<g stroke="${c}" stroke-linecap="round" stroke-width="${r*.02+.4}">${Array.from({length:n},(_,k)=>{const t=k*2*Math.PI/n,C=Math.cos(t),S=Math.sin(t),q=d=>`${(x+C*d).toFixed(1)} ${(y+S*d).toFixed(1)}`;return `<path d="M${q(r*.28)}L${q(r*.82)}"/><path stroke-width="${r*.055}" d="M${q(r)}L${q(r+.1)}"/>`}).join('')}</g>`).join('');
