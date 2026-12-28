@@ -14,7 +14,7 @@
 @font-face{font-family:Montserrat;src:url(fonts/montserrat-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light;--terracota:#A54F35;--oliva:#79804F;--off:#EDE6D0;--nude:#BF936F;--ink:#231F1C;--g:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:63px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--off);color:var(--ink);font:400 16px/1.6 Montserrat,Arial,sans-serif;overflow-x:clip}
 img,video{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
@@ -37,14 +37,14 @@ a{color:inherit}
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px 24px;padding:10px var(--g);background:var(--off);border-bottom:1px solid var(--nude)}
-.top .logo{margin-right:auto;flex:none}.top .logo img{width:150px;height:auto}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px 24px;padding:12px var(--g);background:var(--off);border-bottom:1px solid var(--nude)}
+.top .logo{margin-right:auto;flex:none}.top .logo img{width:236px;height:auto}
 .top nav{display:flex;gap:8px}
 .top nav a{display:flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--nude);border-radius:4px;background:#F6F1E2;font-size:14px;font-weight:500;white-space:nowrap;text-decoration:none;transition:background-color .15s,color .15s}
 .top nav a:hover{border-color:var(--terracota);color:#8E3F29}.top nav a[aria-current]{background:var(--terracota);border-color:var(--terracota);color:#fff}
 .top .btn{flex:none;min-height:42px;padding:8px 14px;font:700 14px/1.25 Montserrat,Arial,sans-serif;white-space:nowrap}
 .qt{display:grid;place-items:center;min-width:22px;height:22px;margin-left:8px;border-radius:99px;background:var(--off);color:var(--ink);font-size:13px}
-@media(max-width:1360px){html{scroll-padding-top:111px}.top{flex-wrap:wrap;padding-block:8px;gap:8px}.top .logo img{width:128px}
+@media(max-width:1460px){html{scroll-padding-top:137px}.top{flex-wrap:wrap;padding-block:8px;gap:8px}.top .logo img{width:clamp(140px,100vw - 180px,220px)}
 .top nav{order:3;flex:0 0 calc(100% + 2*var(--g));margin-inline:calc(var(--g)*-1);padding:3px var(--g);overflow-x:auto;scrollbar-width:none;position:relative}.top nav::-webkit-scrollbar{display:none}.top nav a{flex:none;min-height:44px}}
 </style>
 <header class="top">
