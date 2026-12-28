@@ -39,13 +39,13 @@ a{color:inherit}
 <style>
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px 24px;padding:12px var(--g);background:var(--off);border-bottom:1px solid var(--nude)}
 .top .logo{margin-right:auto;flex:none}.top .logo img{width:236px;height:auto}
-.top nav{display:flex;gap:8px}
-.top nav a{display:flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--nude);border-radius:4px;background:#F6F1E2;font-size:14px;font-weight:500;white-space:nowrap;text-decoration:none;transition:background-color .15s,color .15s}
+.top nav{display:flex;gap:6px}.top nav a::after{content:"";position:absolute;inset:-5px -3px}
+.top nav a{display:flex;align-items:center;position:relative;min-height:34px;padding:0 11px;border:1px solid var(--nude);border-radius:4px;background:#F6F1E2;font-size:13px;font-weight:500;white-space:nowrap;text-decoration:none;transition:background-color .15s,color .15s}
 .top nav a:hover{border-color:var(--terracota);color:#8E3F29}.top nav a[aria-current]{background:var(--terracota);border-color:var(--terracota);color:#fff}
 .top .btn{flex:none;min-height:42px;padding:8px 14px;font:700 14px/1.25 Montserrat,Arial,sans-serif;white-space:nowrap}
 .qt{display:grid;place-items:center;min-width:22px;height:22px;margin-left:8px;border-radius:99px;background:var(--off);color:var(--ink);font-size:13px}
-@media(max-width:1460px){html{scroll-padding-top:137px}.top{flex-wrap:wrap;padding-block:8px;gap:8px}.top .logo img{width:clamp(140px,100vw - 180px,220px)}
-.top nav{order:3;flex:0 0 calc(100% + 2*var(--g));margin-inline:calc(var(--g)*-1);padding:3px var(--g);overflow-x:auto;scrollbar-width:none;position:relative}.top nav::-webkit-scrollbar{display:none}.top nav a{flex:none;min-height:44px}}
+@media(max-width:1330px){html{scroll-padding-top:131px}.top{flex-wrap:wrap;padding-block:8px;gap:8px}.top .logo img{width:clamp(140px,100vw - 180px,220px)}
+.top nav{order:3;flex:0 0 calc(100% + 2*var(--g));margin-inline:calc(var(--g)*-1);padding:5px var(--g);overflow-x:auto;scrollbar-width:none;position:relative}.top nav::-webkit-scrollbar{display:none}.top nav a{flex:none}}
 </style>
 <header class="top">
   <a class="logo" href="#inicio"><img src="img/logo-horizontal-terracota.png" width="800" height="230" alt="Creativity – Studio de Designers"></a>
