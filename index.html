@@ -74,7 +74,7 @@ a{color:inherit}
   <canvas id="fogos" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="n27" role="img" aria-label="2027"><span aria-hidden="true">2</span><svg id="zero" viewBox="-100 -100 200 200" fill="none" aria-hidden="true"></svg><span aria-hidden="true">2</span><span class="rolo" aria-hidden="true"><b><i>6</i><i>7</i></b></span></div>
-    <div class="txt"><h2 id="vt">Contrate em 2026, comece em 2027.</h2><p id="vp">Promoção de Ano Novo em todos os pacotes, até 31 de dezembro.</p></div>
+    <div class="txt"><h2 id="vt">Contrate em 2026, comece em 2027.</h2><p id="vp">Promoção de Ano Novo em todos os pacotes, até 1º de janeiro.</p></div>
     <p class="ate" id="ate">até<b id="val">R$&nbsp;130</b>de desconto</p>
     <a class="btn claro" id="vb" data-w="Olá, Thaís! Vim pelo site e quero aproveitar a Promoção de Ano Novo.">Garantir meu desconto</a>
   </div>
@@ -241,7 +241,7 @@ footer small{flex-basis:100%;font-size:14px}
 <script>
 {
 /* ===== Valores: edite aqui ===== */
-const FIM_VIRADA='2027-01-01T00:00:00-03:00', FIM_ANO='2027-01-16T00:00:00-03:00';
+const FIM_VIRADA='2027-01-02T00:00:00-03:00', FIM_ANO='2027-01-16T00:00:00-03:00';
 const LOGOS=['Logotipo principal','Logotipo secundário','Logotipo alternativo','Submarca','Símbolo','Estampa (pattern)'];
 const FINAL=['Mockups profissionais','Manual da Marca','Motion (identidade em movimento)','Arquivos PNG, JPG, PDF, AI e EPS'];
 const PACOTES=[
@@ -262,6 +262,8 @@ const PROJETOS=[
 /* =============================== */
 const $=id=>document.getElementById(id), agora=Date.now();
 const fase=agora<Date.parse(FIM_VIRADA)?'virada':agora<Date.parse(FIM_ANO)?'ano':'agenda', promo=fase==='virada';
+/* no dia 1º a promoção continua, mas 2026 já acabou */
+if(promo&&agora>=Date.parse('2027-01-01T00:00:00-03:00'))$('vt').textContent='Comece 2027 com uma marca nova.';
 if(!promo){const [tag,t,p,b,w]=fase==='ano'
  ?['Promoção de Ano Novo','Ano novo, marca nova.','Feche a sua identidade visual até 15 de janeiro e escolha um presente: Naming ou 3 stories de lançamento.','Quero o meu presente','Olá, Thaís! Vim pelo site e quero a Promoção de Ano Novo com presente.']
  :['Agenda 2027','A agenda de 2027 está aberta.','Escolha o seu pacote e reserve a sua data com 50% de entrada.','Reservar a minha data','Olá, Thaís! Vim pelo site e quero reservar uma data na agenda de 2027.'];
