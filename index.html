@@ -149,7 +149,7 @@ dialog .btn{margin:12px auto 0;display:flex}
 @media(min-width:861px){.pk:nth-child(-n+3) .ds{min-height:4.5em}}
 .pk .de{margin-top:20px;font-size:15px}.pk .pr{font-size:42px;font-weight:700;line-height:1.1;letter-spacing:-.03em}.pk .en{font-size:14px;margin-bottom:20px}
 .pk ul{font-size:15px;line-height:1.45}.pk li{position:relative;padding:4px 0 4px 18px;break-inside:avoid}.pk li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:50%;background:var(--oliva)}
-.pk .bn{margin:16px 0 22px;padding-top:14px;border-top:1px solid currentColor;font-size:15px;line-height:1.5}.pk .btn{margin-top:auto;font-family:inherit}
+.pk .bn{margin:16px 0 22px;padding-top:14px;border-top:1px solid currentColor;font-size:15px;line-height:1.5}.pk .btn{font-family:inherit}.pb{margin-top:auto;display:grid}.pb:has(.qn){grid-template-columns:auto 1fr;gap:10px}.pb .qn{height:52px}.pb .qn button{height:52px}.pb .vp{border-color:currentColor;background:none;color:inherit;padding-inline:8px;white-space:nowrap}.pk .vp:hover{background:var(--ink);color:#fff}.pk.v .qn,.pk.d .qn{background:var(--off);color:var(--ink)}
 .pk.d{background:var(--terracota);border-color:var(--terracota);color:#fff}.pk.d h3{color:#fff}.pk.d li::before{background:var(--off)}
 .pk.v{background:var(--oliva);border-color:var(--oliva);color:#fff;font-weight:500}.pk.v h3{color:#fff}.pk.v li::before{background:var(--off)}
 .pk .sel{align-self:flex-start;margin-bottom:12px;padding:5px 14px;border-radius:99px;background:var(--off);color:var(--ink);font-size:14px;font-weight:700}
@@ -166,11 +166,12 @@ dialog .btn{margin:12px auto 0;display:flex}
 <section class="band" id="pacotes"><div class="wrap">
   <h2>Escolha o pacote ideal para a sua marca</h2>
   <p class="lead">Todos são criados do zero, só para você, com 3 rodadas de ajustes inclusas. Adicione o seu ao carrinho, confira os valores e envie o pedido pelo WhatsApp.</p>
+  <p class="lead"><b>Tem 2, 3 ou mais marcas?</b> Adicione um pacote para cada identidade, iguais ou diferentes, no mesmo pedido.</p>
   <p class="dica">São cinco pacotes: deslize para o lado.</p>
   <div class="pks" id="pks" tabindex="0" role="group" aria-label="Pacotes de identidade visual"></div>
   <div class="mais">
-    <div><span><h3>Naming</h3><p>Até 10 opções de nome para a sua marca. Some a qualquer pacote.</p></span><span class="ad"><b>+ R$ 100</b><button type="button" class="btn" data-ad="naming" aria-label="Adicionar Naming ao pedido">Adicionar</button></span></div>
-    <div><span><h3>Urgência</h3><p>Entrega em 7 a 10 dias úteis, conforme a agenda.</p></span><span class="ad"><b>+ R$ 50</b><button type="button" class="btn" data-ad="urgencia" aria-label="Adicionar Urgência ao pedido">Adicionar</button></span></div>
+    <div><span><h3>Naming</h3><p>Até 10 opções de nome para a sua marca. Valor por marca.</p></span><span class="ad"><b>+ R$ 100</b><span data-h="ad:naming"></span></span></div>
+    <div><span><h3>Urgência</h3><p>Entrega em 7 a 10 dias úteis, conforme a agenda. Valor por identidade.</p></span><span class="ad"><b>+ R$ 50</b><span data-h="ad:urgencia"></span></span></div>
   </div>
 </div></section>
 
@@ -182,9 +183,9 @@ dialog .btn{margin:12px auto 0;display:flex}
 .av-g li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--nude);line-height:1.4}
 .av-g li b{display:block;font-size:18px;white-space:nowrap}.av-g small{display:block;font-size:14px}
 .av-g .btn{flex:none;width:112px;min-height:44px;padding:8px 10px;font:700 14px/1.25 Montserrat,Arial,sans-serif}
-[data-ar]{flex:none}.qn{flex:none;display:grid;grid-template-columns:44px 24px 44px;align-items:center;width:112px;border-radius:4px;background:var(--oliva);color:#fff;font-weight:700;text-align:center}
+[data-h]{flex:none}.qn{flex:none;display:grid;grid-template-columns:44px 24px 44px;align-items:center;width:112px;border-radius:4px;background:var(--oliva);color:#fff;font-weight:700;text-align:center}
 .qn button{height:44px;padding:0;border:0;background:none;color:inherit;font:700 22px/1 Montserrat,Arial,sans-serif;cursor:pointer}.qn button:hover{background:rgba(35,31,28,.25)}
-.la{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:8px;background:#F6F1E2;border:1px solid var(--nude);line-height:1.35}.la>span:first-child{flex:1}.la b{display:block}.c-meio .nt{margin-bottom:12px;font-size:15px;line-height:1.5}
+.la{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:8px;background:#F6F1E2;border:1px solid var(--nude);line-height:1.35}.la>span:first-child{flex:1}.la b{display:block}.la small{display:block;font-size:14px}.la s{font-weight:400;font-size:14px}.la.on{border-color:var(--terracota);box-shadow:inset 0 0 0 1px var(--terracota)}#carr .la .btn{flex:none;width:112px;min-height:44px;padding:8px 6px;border-color:var(--terracota);background:none;color:#8E3F29;font-size:14px}#carr .la .btn:hover{background:var(--terracota);color:#fff}#carr h4{margin:10px 0 4px}.c-meio .nt{margin-bottom:12px;font-size:15px;line-height:1.5}
 .av-g .emb{grid-column:1/-1}.emb ul{display:grid;grid-template-columns:repeat(3,1fr);column-gap:36px}
 .av-f{display:flex;justify-content:space-between;align-items:center;gap:24px 48px;margin-top:32px}.av-f p{max-width:58ch;font-size:15px}.av-f .btn{flex:none}
 @media(max-width:860px){.av-g{grid-template-columns:1fr;gap:12px;margin-top:28px}.emb ul{grid-template-columns:1fr}.av-f{flex-direction:column;align-items:stretch}}
@@ -327,14 +328,14 @@ html:has(#carr[open]){overflow:hidden}
 <dialog id="carr" aria-labelledby="ct">
   <div class="c-top esc"><h2 id="ct">Seu pedido</h2><button type="button" id="cx">Fechar</button></div>
   <form class="c-meio" id="cf" novalidate>
-    <h3>Pacote</h3><div id="cpk" role="radiogroup" aria-label="Pacote"></div>
-    <details id="cd"><summary>Ver tudo o que está incluso</summary><ul id="ci"></ul></details>
+    <h3>Pacotes</h3><p class="nt" id="cpn"></p><div id="cpk"></div>
+    <details id="cd"><summary>Ver tudo o que está incluso</summary><div id="ci"></div></details>
     <h3>Adicionais</h3><div id="cad"></div>
     <h3>Artes avulsas</h3><p class="nt" id="can"></p><div id="car"></div>
     <h3>Seus dados</h3>
     <label class="cp">Seu nome<input id="fn" autocomplete="name" required></label>
-    <label class="cp">Nome da marca (se já tiver)<input id="fm" autocomplete="organization"></label>
-    <label class="cp">O que a sua marca vende ou faz<input id="fs" placeholder="Ex.: confeitaria, loja de roupas"></label>
+    <label class="cp"><span id="fml">Nome da marca (se já tiver)</span><input id="fm" autocomplete="organization"></label>
+    <label class="cp"><span id="fsl">O que a sua marca vende ou faz</span><input id="fs" placeholder="Ex.: confeitaria, loja de roupas"></label>
     <h3>Pagamento</h3>
     <div class="duo" role="radiogroup" aria-label="Forma de pagamento"><label class="op"><input type="radio" name="pg" value="Pix" checked><span>Pix<small>sem acréscimo</small></span></label><label class="op"><input type="radio" name="pg" value="Cartão de crédito"><span>Cartão<small>+ taxa da operadora</small></span></label></div>
     <h3>Observações</h3>
@@ -392,7 +393,7 @@ const rs=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0});
 $('pks').innerHTML=PACOTES.map(p=>{const v=promo?p.por:p.de;return `<article class="pk${p.top?' d esc':p.verde?' v esc':''}">${p.top?'<span class="sel">Mais completo</span>':''}<h3>${p.n}</h3><p class="ds">${p.ds}</p>
 <p class="de">${promo?`de <s>${rs(p.de)}</s> por`:'Investimento'}</p><p class="pr">${rs(v)}</p><p class="en">entrada de ${rs(v/2)}</p>
 <ul>${[...LOGOS,...p.i,...FINAL].map(x=>`<li>${x}</li>`).join('')}</ul><p class="bn"><b>Bônus:</b> 5 capas para Destaques do Instagram e marca d’água</p>
-<button type="button" class="btn ${p.top||p.verde?'claro':'terra'}" data-pk="${p.n}">Adicionar ao carrinho</button></article>`}).join('');
+<div class="pb" data-h="pk:${p.n}" data-c="${p.top||p.verde?'claro':'terra'}"></div></article>`}).join('');
 const DESTAQUE=`<figure class="dip larga"><div class="trio">
 <button type="button" class="m" aria-label="Ampliar Mela Gelato: identidade visual"><img src="img/mela-marca.webp" width="1200" height="1600" loading="lazy" alt="Mela Gelato: logotipo, símbolo de maçã, selo e avental laranja"></button>
 <button type="button" class="c" aria-label="Ampliar Mela Gelato: colheres"><img src="img/mela-colher.webp" width="1491" height="1055" loading="lazy" alt="Mela Gelato: colheres verdes com o logotipo, gelato de laranja e pote ao fundo"></button>
@@ -407,7 +408,7 @@ $('proj').innerHTML=DESTAQUE+PROJETOS.map(([n,s,a,b,d])=>`<figure class="dip"><d
 const pag=(f,i)=>`img/cardapios/${f}-${i}.webp`;
 $('cds').innerHTML=CARDAPIOS.map(([n,g,f,q,h,cor,tras],k)=>`<article class="cd"><button type="button" class="pal" style="background:${cor}" data-cd="${k}" aria-label="Folhear o cardápio ${n}">${[...tras,1].map(i=>`<img src="${pag(f,i)}" width="900" height="${h}" loading="lazy" alt="">`).join('')}</button>
 <h3>${n}</h3><p>${g}</p><button type="button" class="btn terra" data-cd="${k}" aria-label="Folhear o cardápio ${n}, ${q} páginas">Folhear as ${q} páginas</button></article>`).join('');
-$('avs').innerHTML=ARTES.map(([t,l])=>`<div${t==='Embalagem'?' class="emb"':''}><h3>${t}</h3><ul>${l.map(([k,n,v,d])=>`<li><span>${n}${d?`<small>${d}</small>`:''}<b>${v?rs(v).replace(' ','&nbsp;'):'a consultar'}</b></span><span data-ar="${k}"></span></li>`).join('')}</ul></div>`).join('');
+$('avs').innerHTML=ARTES.map(([t,l])=>`<div${t==='Embalagem'?' class="emb"':''}><h3>${t}</h3><ul>${l.map(([k,n,v,d])=>`<li><span>${n}${d?`<small>${d}</small>`:''}<b>${v?rs(v).replace(' ','&nbsp;'):'a consultar'}</b></span><span data-h="ar:${k}" data-c="terra"></span></li>`).join('')}</ul></div>`).join('');
 for(const a of document.querySelectorAll('[data-w]')){a.href='https://wa.me/5575982447993?text='+encodeURIComponent(a.dataset.w);a.target='_blank';a.rel='noopener'}
 /* o zero do 2027: fogo de artifício em linhas */
 $('zero').innerHTML='<g id="gira">'+Array.from({length:20},(_,k)=>{const t=k*Math.PI/10,C=Math.cos(t),S=Math.sin(t),q=d=>`${(C*d).toFixed(1)} ${(S*d).toFixed(1)}`;return `<path pathLength="1" stroke="#EDE6D0" stroke-width="8" stroke-linecap="round" d="M${q(48)}L${q(k%2?76:93)}"/>`}).join('')+'</g>';
@@ -470,61 +471,78 @@ const chama=()=>{if(!pede)pede=requestAnimationFrame(marca)};addEventListener('s
 /* ===== carrinho ===== */
 {
 const AD={naming:{n:'Naming',v:100,d:'até 10 opções de nome'},urgencia:{n:'Urgência',v:50,d:'entrega em 7 a 10 dias úteis, conforme a agenda'}};
-const novoN=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return 'S'+z(d.getDate())+z(d.getMonth()+1)+z(d.getFullYear()%100)+'-'+String(Math.floor(Math.random()*9000)+1000)};
 const AR=Object.fromEntries(ARTES.flatMap(g=>g[1]).map(([k,n,v,d,inc])=>[k,{n,v,inc:inc||[]}]));
-let c={pk:'',ad:[],ar:{}},num=novoN();
-try{const g=JSON.parse(localStorage.getItem('carrinho'));if(g&&Array.isArray(g.ad))c={pk:PACOTES.some(p=>p.n===g.pk)?g.pk:'',ad:g.ad.filter(a=>Object.hasOwn(AD,a)),ar:Object.fromEntries(Object.entries(g.ar||{}).filter(([k,q])=>Object.hasOwn(AR,k)&&Number.isInteger(q)&&q>0&&q<100))}}catch{}
-const preco=p=>promo?p.por:p.de, pac=()=>PACOTES.find(p=>p.n===c.pk), itens=p=>[...LOGOS,...p.i,...FINAL,'3 rodadas de ajustes'], BONUS='5 capas para Destaques do Instagram e marca d’água';
-const total=()=>(pac()?preco(pac()):0)+c.ad.reduce((t,a)=>t+AD[a].v,0)+artes().reduce((t,a)=>t+a.t,0);
-/* artes no carrinho, na ordem da lista; a primeira unidade sai a zero quando o pacote já inclui */
-const artes=()=>Object.keys(AR).filter(k=>c.ar[k]).map(k=>{const a=AR[k],q=c.ar[k],g=a.inc.includes(c.pk);return{k,n:a.n,q,g,t:a.v*(q-(g?1:0)),x:!a.v?'a consultar':g&&q===1?'incluso no pacote':rs(a.v*(q-(g?1:0)))+(g?' (1 já inclusa no pacote)':'')}});
+const PK=Object.fromEntries(PACOTES.map(p=>[p.n,{...p,v:promo?p.por:p.de}]));
+const TIPO={pk:PK,ad:AD,ar:AR};
+const novoN=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return 'S'+z(d.getDate())+z(d.getMonth()+1)+z(d.getFullYear()%100)+'-'+String(Math.floor(Math.random()*9000)+1000)};
+/* carrinho: em cada tipo, item e quantidade. Ex.: {pk:{Essencial:2},ad:{naming:1},ar:{post:3}} */
+const zero=()=>({pk:{},ad:{},ar:{}});
+let c=zero(),num=novoN();
+/* também aceita o carrinho salvo no formato antigo, de um pacote só */
+try{const g=JSON.parse(localStorage.getItem('carrinho'))||{};if(typeof g.pk==='string')g.pk=g.pk?{[g.pk]:1}:{};if(Array.isArray(g.ad))g.ad=Object.fromEntries(g.ad.map(a=>[a,1]));
+for(const t in TIPO)c[t]=Object.fromEntries(Object.entries(g[t]||{}).filter(([k,q])=>Object.hasOwn(TIPO[t],k)&&Number.isInteger(q)&&q>0&&q<100))}catch{}
+const itens=p=>[...LOGOS,...p.i,...FINAL,'3 rodadas de ajustes'], BONUS='5 capas para Destaques do Instagram e marca d’água';
+const lista=t=>Object.keys(TIPO[t]).filter(k=>c[t][k]).map(k=>({k,...TIPO[t][k],q:c[t][k],t:TIPO[t][k].v*c[t][k]}));
+const soma=l=>l.reduce((s,x)=>s+x.t,0), quantos=t=>Object.values(c[t]).reduce((s,q)=>s+q,0), vez=q=>q>1?` (${q}x)`:'';
+/* artes: cada pacote que já inclui a arte deixa uma unidade a zero */
+const artes=()=>lista('ar').map(a=>{const g=Math.min(a.q,a.inc.reduce((s,n)=>s+(c.pk[n]||0),0)),t=a.v*(a.q-g);return{...a,t,x:!a.v?'a consultar':g===a.q?'incluso no pacote':rs(t)+(g?` (${g} já ${g>1?'inclusas':'inclusa'} no pacote)`:'')}});
+const total=()=>soma(lista('pk'))+soma(lista('ad'))+soma(artes());
 const NOTA={'Essencial':'cartão de visita ou de agradecimento','Profissional':'3 artes para papelaria','Premium':'papelaria completa','Presença':'cartão de visita, biolink e cardápio digital','Máximo':'papelaria completa, biolink e cardápio digital'};
-const passo=k=>`<span class="qn" role="group" aria-label="Quantidade: ${AR[k].n}"><button type="button" data-q="-1" data-k="${k}" aria-label="Tirar ${AR[k].n}">−</button><span aria-live="polite">${c.ar[k]}</span><button type="button" data-q="1" data-k="${k}" aria-label="Mais ${AR[k].n}">+</button></span>`;
-$('cpk').innerHTML=PACOTES.map(p=>`<label class="op"><input type="radio" name="pk" value="${p.n}"><span>${p.n}</span><b>${promo?`<s>${rs(p.de)}</s>`:''}${rs(preco(p))}</b></label>`).join('');
-$('cad').innerHTML=Object.entries(AD).map(([k,a])=>`<label class="op"><input type="checkbox" name="ad" value="${k}"><span>${a.n}<small>${a.d}</small></span><b>+ ${rs(a.v)}</b></label>`).join('');
-const mensagem=()=>{const p=pac(),t=total(),val=i=>$(i).value.trim(),L=['Olá, Thaís! Montei o meu pedido pelo site e quero fechar a minha Identidade Visual.','','*MEU PEDIDO*','','*Pedido nº:* '+num];
- L.push('*Nome:* '+val('fn'));if(val('fm'))L.push('*Marca:* '+val('fm'));if(val('fs'))L.push('*Segmento:* '+val('fs'));
- L.push('',`*Pacote ${p.n}:* ${rs(preco(p))}`);if(promo)L.push(`(Promoção de Ano Novo: de ${rs(p.de)} por ${rs(p.por)})`);
- L.push('','*O que está incluso:*',...itens(p).map(x=>'• '+x),'• Bônus: '+BONUS);
- if(c.ad.length)L.push('','*Adicionais:*',...c.ad.map(a=>`• ${AD[a].n} (${AD[a].d}): + ${rs(AD[a].v)}`));
- const av=artes();if(av.length)L.push('','*Artes avulsas:*',...av.map(a=>`• ${a.n}${a.q>1?` (${a.q}x)`:''}: ${a.x}`));
+const passo=(t,k)=>{const n=(t==='pk'?'pacote ':'')+TIPO[t][k].n;return `<span class="qn" role="group" aria-label="Quantidade: ${n}"><button type="button" data-t="${t}" data-k="${k}" data-q="-1" aria-label="Tirar ${n}">−</button><span aria-live="polite">${c[t][k]}</span><button type="button" data-t="${t}" data-k="${k}" data-q="1" aria-label="Mais ${n}">+</button></span>`};
+const botao=(t,k,txt,cls,abre)=>`<button type="button" class="btn ${cls}" data-t="${t}" data-k="${k}" data-q="1"${abre?' data-abre':''} aria-label="Adicionar ${t==='pk'?'pacote ':''}${TIPO[t][k].n} ao carrinho">${txt}</button>`;
+const linha=(t,x,det)=>`<div class="la${c[t][x.k]?' on':''}"><span>${x.n}${det}</span>${c[t][x.k]?passo(t,x.k):botao(t,x.k,'Adicionar','linha')}</div>`;
+const mensagem=()=>{const ps=lista('pk'),nI=quantos('pk'),t=total(),val=i=>$(i).value.trim(),L=[`Olá, Thaís! Montei o meu pedido pelo site e quero fechar ${nI>1?`as minhas ${nI} Identidades Visuais`:'a minha Identidade Visual'}.`,'','*MEU PEDIDO*','','*Pedido nº:* '+num];
+ L.push('*Nome:* '+val('fn'));if(val('fm'))L.push(`*${nI>1?'Marcas':'Marca'}:* `+val('fm'));if(val('fs'))L.push('*Segmento:* '+val('fs'));
+ if(nI>1)L.push('*Identidades visuais:* '+nI);
+ for(const p of ps){L.push('',`*Pacote ${p.n}${vez(p.q)}:* ${rs(p.t)}`);if(promo)L.push(`(Promoção de Ano Novo: de ${rs(p.de*p.q)} por ${rs(p.t)})`);
+  L.push('',p.q>1?'*O que está incluso em cada um:*':'*O que está incluso:*',...itens(p).map(x=>'• '+x),'• Bônus: '+BONUS)}
+ const ad=lista('ad');if(ad.length)L.push('','*Adicionais:*',...ad.map(a=>`• ${a.n}${vez(a.q)} (${a.d}): + ${rs(a.t)}`));
+ const av=artes();if(av.length)L.push('','*Artes avulsas:*',...av.map(a=>`• ${a.n}${vez(a.q)}: ${a.x}`));
  if(fase==='ano')L.push('','*Presente da Promoção de Ano Novo:* quero escolher entre Naming e 3 stories de lançamento.');
- const cartao=document.querySelector('[name=pg]:checked').value!=='Pix';
- L.push('',`*TOTAL: ${rs(t)}*`,...(c.ar.rotulo?['(Rótulo de produto: valor a consultar)']:[]),`Entrada de 50% (reserva da vaga): ${rs(t/2)}`,`Restante após a arte aprovada: ${rs(t/2)}`,'',`*Pagamento:* ${cartao?'Cartão de crédito (valor + taxa da operadora)':'Pix'}`,`*Prazo:* ${c.ad.includes('urgencia')?'urgência, 7 a 10 dias úteis, conforme a agenda':'7 a 20 dias úteis'}`);
+ const cartao=document.querySelector('[name=pg]:checked').value!=='Pix',ur=c.ad.urgencia||0;
+ L.push('',`*TOTAL: ${rs(t)}*`,...(c.ar.rotulo?['(Rótulo de produto: valor a consultar)']:[]),`Entrada de 50% (reserva da vaga): ${rs(t/2)}`,`Restante após a arte aprovada: ${rs(t/2)}`,'',`*Pagamento:* ${cartao?'Cartão de crédito (valor + taxa da operadora)':'Pix'}`,
+  `*Prazo:* ${ur?`urgência${ur<nI?` em ${ur} de ${nI} identidades`:''}, 7 a 10 dias úteis, conforme a agenda`:'7 a 20 dias úteis'}${nI>1?' (datas de cada identidade a combinar)':''}`);
  if(val('fo'))L.push('','*Observações:* '+val('fo'));
- L.push('','Pode confirmar a data disponível e me enviar os dados para pagar a entrada?');return L.join('\n')};
-const pinta=()=>{const p=pac(),av=artes(),q=(p?1:0)+c.ad.length+av.reduce((t,a)=>t+a.q,0);
- for(const e of document.querySelectorAll('[data-ar]'))e.innerHTML=c.ar[e.dataset.ar]?passo(e.dataset.ar):`<button type="button" class="btn terra" data-q="1" data-k="${e.dataset.ar}" aria-label="Adicionar ${AR[e.dataset.ar].n} ao carrinho">Adicionar</button>`;
- $('car').innerHTML=av.map(a=>`<div class="la"><span>${a.n}<b>${a.x}</b></span>${passo(a.k)}</div>`).join('')+(av.length?'':'<button type="button" class="btn linha" id="irar">Escolher artes</button>');
- $('can').textContent=p?`O pacote ${p.n} já inclui ${NOTA[p.n]}, além das 5 capas de destaques. Some aqui só o que quiser a mais.`:'As artes são somadas a um pacote de identidade visual.';
+ L.push('',`Pode confirmar ${nI>1?'as datas disponíveis':'a data disponível'} e me enviar os dados para pagar a entrada?`);return L.join('\n')};
+const pinta=()=>{if(c.ad.urgencia)c.ad.urgencia=Math.min(c.ad.urgencia,quantos('pk')||1); /* urgência: no máximo uma por identidade */
+ const ps=lista('pk'),av=artes(),nI=quantos('pk'),q=nI+quantos('ad')+quantos('ar');
+ for(const e of document.querySelectorAll('[data-h]')){const [t,k]=e.dataset.h.split(':');
+  e.innerHTML=c[t][k]?passo(t,k)+(t==='pk'?'<button type="button" class="btn vp" data-ver>Ver pedido</button>':''):botao(t,k,t==='pk'?'Adicionar ao carrinho':'Adicionar',e.dataset.c||'',t!=='ar')}
+ $('cpk').innerHTML=Object.keys(PK).map(k=>linha('pk',{k,n:k},`<b>${promo?`<s>${rs(PK[k].de*(c.pk[k]||1))}</s> `:''}${rs(PK[k].v*(c.pk[k]||1))}</b>`)).join('');
+ $('cad').innerHTML=Object.keys(AD).map(k=>linha('ad',{k,n:AD[k].n},`<small>${AD[k].d}</small><b>+ ${rs(AD[k].v*(c.ad[k]||1))}</b>`)).join('');
+ $('car').innerHTML=av.map(a=>linha('ar',a,`<b>${a.x}</b>`)).join('')+(av.length?'':'<button type="button" class="btn linha" id="irar">Escolher artes</button>');
+ $('cpn').textContent=nI>1?`${nI} identidades visuais no pedido. Cada pacote é uma marca.`:'Tem mais de uma marca? Adicione um pacote para cada identidade, iguais ou diferentes.';
+ $('fml').textContent=nI>1?'Nomes das marcas (as que já tiverem)':'Nome da marca (se já tiver)';$('fm').placeholder=nI>1?'Ex.: Doce Lar, Bella Moda':'';
+ $('fsl').textContent=nI>1?'O que cada marca vende ou faz':'O que a sua marca vende ou faz';
+ $('cd').hidden=!ps.length;$('ci').innerHTML=ps.map(p=>`<h4>Pacote ${p.n}</h4><ul>${[...itens(p),'Bônus: '+BONUS].map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
+ $('can').textContent=ps.length?ps.map(p=>`O pacote ${p.n} já inclui ${NOTA[p.n]}, além das 5 capas de destaques.`).join(' ')+' Some aqui só o que quiser a mais.':'As artes são somadas a um pacote de identidade visual.';
  $('avc').hidden=!q;$('tc').hidden=!c.ar.rotulo;
- for(const i of $('cf').querySelectorAll('[name=pk]'))i.checked=i.value===c.pk;
- for(const i of $('cf').querySelectorAll('[name=ad]'))i.checked=c.ad.includes(i.value);
- $('cd').hidden=!p;if(p)$('ci').innerHTML=[...itens(p),'Bônus: '+BONUS].map(x=>`<li>${x}</li>`).join('');
  $('abre').hidden=!q;$('qt').textContent=q;$('abre').setAttribute('aria-label',`Abrir carrinho, ${q} ${q===1?'item':'itens'}`);
  $('tt').textContent=rs(total());$('te').textContent=rs(total()/2);
- for(const b of document.querySelectorAll('[data-pk]'))b.textContent=b.dataset.pk===c.pk?'No carrinho: ver pedido':'Adicionar ao carrinho';
- for(const b of document.querySelectorAll('[data-ad]'))b.textContent=c.ad.includes(b.dataset.ad)?'Ver pedido':'Adicionar';
  try{localStorage.setItem('carrinho',JSON.stringify(c))}catch{}
  link()};
-const link=()=>{$('er').hidden=true;lpNormal();$('lp').hidden=vazio();$('env').href=pac()?'https://wa.me/5575982447993?text='+encodeURIComponent(mensagem()):'#'};
+const link=()=>{$('er').hidden=true;lpNormal();$('lp').hidden=vazio();$('env').href=quantos('pk')?'https://wa.me/5575982447993?text='+encodeURIComponent(mensagem()):'#'};
 /* depois de enviar: guarda o link do pedido e deixa o carrinho limpo para a próxima pessoa */
 const tela=ok=>{$('ok').hidden=!ok;$('cf').hidden=$('cpe').hidden=ok;$('ct').textContent=ok?'Pedido pronto':'Seu pedido'};
-const limpa=()=>{c={pk:'',ad:[],ar:{}};num=novoN();$('cf').reset();$('cd').open=false;pinta()};
+const limpa=()=>{c=zero();num=novoN();$('cf').reset();$('cd').open=false;pinta()};
 const abre=()=>{tela(false);pinta();$('carr').showModal();$('cf').scrollTop=0};
 $('abre').onclick=$('avc').onclick=abre;
-/* artes: + e −, na página e dentro do carrinho, sem perder o foco do teclado */
-document.addEventListener('click',e=>{if(e.target.id==='irar'){$('carr').close();$('artes').scrollIntoView();return}
- const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.k,d=+b.dataset.q,z=$('carr').contains(b)?$('car'):b.closest('[data-ar]'),n=Math.min(99,(c.ar[k]||0)+d);
- if(n>0)c.ar[k]=n;else delete c.ar[k];pinta();(z.querySelector(`[data-k=${k}][data-q="${d}"]`)||z.querySelector('button')||$('cx')).focus({preventScroll:true})});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pk],[data-ad]');if(!b)return;if(b.dataset.pk)c.pk=b.dataset.pk;else if(!c.ad.includes(b.dataset.ad))c.ad.push(b.dataset.ad);abre()});
-$('cf').addEventListener('input',e=>{const i=e.target;if(i.name==='pk')c.pk=i.value;if(i.name==='ad')c.ad=Object.keys(AD).filter(k=>$('cf').querySelector(`[value=${k}]`).checked);if(i.name==='pk'||i.name==='ad')pinta();else link()});
+/* + e −, na página e dentro do carrinho, sem perder o foco do teclado */
+document.addEventListener('click',e=>{
+ if(e.target.id==='irar'){$('carr').close();$('artes').scrollIntoView();return}
+ if(e.target.closest('[data-ver]'))return abre();
+ const b=e.target.closest('[data-q]');if(!b)return;const {t,k}=b.dataset,d=+b.dataset.q,n=Math.min(99,(c[t][k]||0)+d),z=$('carr').contains(b)?$('cf'):document.querySelector(`[data-h="${t}:${k}"]`),ab='abre' in b.dataset;
+ if(n>0)c[t][k]=n;else delete c[t][k];
+ pinta();
+ (z.querySelector(`[data-t=${t}][data-k="${k}"][data-q="${d}"]`)||z.querySelector(`[data-t=${t}][data-k="${k}"]`)||$('cx')).focus({preventScroll:true});
+ if(ab)abre()});
+$('cf').addEventListener('input',link);
 $('cf').onsubmit=e=>e.preventDefault();
-$('env').onclick=e=>{const falta=!pac()?['Escolha um pacote para continuar.',$('cf').querySelector('[name=pk]')]:!$('fn').value.trim()?['Escreva o seu nome para enviar o pedido.',$('fn')]:0;
+$('env').onclick=e=>{const falta=!quantos('pk')?['Escolha um pacote para continuar.',$('cpk').querySelector('button')]:!$('fn').value.trim()?['Escreva o seu nome para enviar o pedido.',$('fn')]:0;
  if(falta){e.preventDefault();$('er').textContent=falta[0];$('er').hidden=false;falta[1].focus();falta[1].scrollIntoView({block:'center'})}else{const u='https://wa.me/5575982447993?text='+encodeURIComponent(mensagem());$('env').href=u;$('oa').href=u;$('on').textContent='nº '+num;setTimeout(()=>{limpa();tela(true);$('ok').focus()},400)}};
 /* limpar carrinho: pede um segundo toque para confirmar */
 let tl;const lpNormal=()=>{clearTimeout(tl);$('lp').classList.remove('sim');$('lp').textContent='Limpar carrinho'};
-const vazio=()=>!c.pk&&!c.ad.length&&!artes().length&&!['fn','fm','fs','fo'].some(i=>$(i).value.trim());
+const vazio=()=>!quantos('pk')&&!quantos('ad')&&!quantos('ar')&&!['fn','fm','fs','fo'].some(i=>$(i).value.trim());
 $('lp').onclick=()=>{if(!$('lp').classList.contains('sim')){$('lp').classList.add('sim');$('lp').textContent='Toque de novo para limpar tudo';tl=setTimeout(lpNormal,4000);return}limpa();$('cf').scrollTop=0;$('cx').focus()};
 $('onovo').onclick=()=>{$('carr').close();$('pacotes').scrollIntoView()};
 $('cx').onclick=()=>$('carr').close();$('carr').onclick=e=>{if(e.target===$('carr'))$('carr').close()};
