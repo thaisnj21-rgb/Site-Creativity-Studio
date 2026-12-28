@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Creativity – Studio de Designers</title>
-<meta name="claude:search" content="Site do estúdio Creativity – Studio de Designers. Mostra projetos de identidade visual, um vídeo de marca, a promoção de Ano Novo, os cinco pacotes com valores, as artes avulsas, as etapas do trabalho e o contato por WhatsApp. Blocos retos em terracota, verde oliva, nude e off white. Também: portfólio, landing page, site de designer.">
+<meta name="claude:search" content="Site do estúdio Creativity – Studio de Designers. Mostra projetos de identidade visual, um vídeo de marca, a promoção de Ano Novo, os cinco pacotes com valores, as artes avulsas, três modelos de cardápio digital para folhear, as etapas do trabalho e o contato por WhatsApp. Blocos retos em terracota, verde oliva, nude e off white. Também: portfólio, landing page, site de designer.">
 <meta name="description" content="Identidade visual para empreendedores que querem ser lembrados. Veja projetos, pacotes e a promoção de Ano Novo.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#A54F35">
@@ -44,12 +44,12 @@ a{color:inherit}
 .top nav a:hover{border-color:var(--terracota);color:#8E3F29}.top nav a[aria-current]{background:var(--terracota);border-color:var(--terracota);color:#fff}
 .top .btn{flex:none;min-height:42px;padding:8px 14px;font:700 14px/1.25 Montserrat,Arial,sans-serif;white-space:nowrap}
 .qt{display:grid;place-items:center;min-width:22px;height:22px;margin-left:8px;border-radius:99px;background:var(--off);color:var(--ink);font-size:13px}
-@media(max-width:1180px){html{scroll-padding-top:111px}.top{flex-wrap:wrap;padding-block:8px;gap:8px}.top .logo img{width:128px}
+@media(max-width:1360px){html{scroll-padding-top:111px}.top{flex-wrap:wrap;padding-block:8px;gap:8px}.top .logo img{width:128px}
 .top nav{order:3;flex:0 0 calc(100% + 2*var(--g));margin-inline:calc(var(--g)*-1);padding:3px var(--g);overflow-x:auto;scrollbar-width:none;position:relative}.top nav::-webkit-scrollbar{display:none}.top nav a{flex:none;min-height:44px}}
 </style>
 <header class="top">
   <a class="logo" href="#inicio"><img src="img/logo-horizontal-terracota.png" width="800" height="230" alt="Creativity – Studio de Designers"></a>
-  <nav id="atalhos" aria-label="Atalhos do site"><a href="#promocao">Promoção</a><a href="#projetos">Projetos</a><a href="#pacotes">Pacotes</a><a href="#artes">Artes avulsas</a><a href="#processo">Como funciona</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+  <nav id="atalhos" aria-label="Atalhos do site"><a href="#promocao">Promoção</a><a href="#projetos">Projetos</a><a href="#pacotes">Pacotes</a><a href="#artes">Artes avulsas</a><a href="#cardapios">Cardápios</a><a href="#processo">Como funciona</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
   <button class="btn terra" type="button" id="abre" hidden>Carrinho<span class="qt" id="qt"></span></button>
 </header>
 
@@ -190,11 +190,47 @@ dialog .btn{margin:12px auto 0;display:flex}
   <p class="lead">Do cartão ao post, some à sua identidade visual só as artes de que você precisa, todas com a cara da sua marca.</p>
   <div class="av-g">
     <div><h3>Papelaria</h3><ul><li><span>Cartão de visita</span><b>R$&nbsp;45</b></li><li><span>Cartão de agradecimento</span><b>R$&nbsp;40</b></li><li><span>Cartão fidelidade</span><b>R$&nbsp;45</b></li><li><span>Vale-presente</span><b>R$&nbsp;40</b></li><li><span>Papel timbrado</span><b>R$&nbsp;35</b></li><li><span>Envelope</span><b>R$&nbsp;35</b></li></ul></div>
-    <div><h3>Digital</h3><ul><li><span>Biolink</span><b>R$&nbsp;150</b></li><li><span>Cardápio digital<small>até 10 páginas; página extra: R$&nbsp;10</small></span><b>R$&nbsp;120</b></li><li><span>Post ou story avulso</span><b>R$&nbsp;35</b></li><li><span>6 modelos de post editáveis</span><b>R$&nbsp;130</b></li><li><span>5 capas de destaques</span><b>R$&nbsp;40</b></li></ul></div>
+    <div><h3>Digital</h3><ul><li><span>Biolink</span><b>R$&nbsp;150</b></li><li><span>Cardápio digital<small>até 10 páginas; página extra: R$&nbsp;10<br><a href="#cardapios">Ver modelos</a></small></span><b>R$&nbsp;120</b></li><li><span>Post ou story avulso</span><b>R$&nbsp;35</b></li><li><span>6 modelos de post editáveis</span><b>R$&nbsp;130</b></li><li><span>5 capas de destaques</span><b>R$&nbsp;40</b></li></ul></div>
     <div class="emb"><h3>Embalagem</h3><ul><li><span>Adesivo ou etiqueta</span><b>R$&nbsp;35</b></li><li><span>Tag</span><b>R$&nbsp;35</b></li><li><span>Rótulo de produto</span><b>a consultar</b></li></ul></div>
   </div>
   <div class="av-f"><p>Valores para artes adicionadas à identidade visual, com até 2 ajustes por arte. Você recebe a arte em arquivo digital; não trabalhamos com impressão.</p><a class="btn claro" data-w="Olá, Thaís! Vim pelo site e quero adicionar artes avulsas à minha identidade visual.">Quero adicionar artes</a></div>
 </div></section>
+
+<style>
+.cds{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.cd{display:flex;flex-direction:column}
+.cd .pal{position:relative;display:block;width:100%;aspect-ratio:1/1.06;padding:0;border:0;overflow:hidden;cursor:pointer}
+.pal img{position:absolute;top:50%;left:50%;width:auto;height:66%;translate:-50% -50%;box-shadow:0 6px 22px rgba(35,31,28,.24);transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.pal img:nth-child(1){transform:translateX(-56%)}.pal img:nth-child(2){transform:translateX(56%)}.pal img:nth-child(3){height:84%}
+@media(hover:hover){.pal:hover img:nth-child(1){transform:translateX(-66%)}.pal:hover img:nth-child(2){transform:translateX(66%)}}
+.cd h3{margin-top:16px;font-size:22px;line-height:1.2}.cd p{margin:4px 0 16px;font-size:15px;line-height:1.5}
+.cd .btn{margin-top:auto;font-family:inherit}
+.cd-f{display:flex;justify-content:space-between;align-items:center;gap:24px 48px;margin-top:40px;padding:24px clamp(22px,2.4vw,32px);background:var(--nude)}
+.cd-f p{max-width:58ch;font-weight:500}.cd-f .btn{flex:none}
+@media(max-width:860px){.cds{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:28px calc(var(--g)*-1) 0;padding-inline:var(--g);scroll-padding-inline:var(--g)}.cds::-webkit-scrollbar{display:none}
+.cd{flex:0 0 min(84%,360px);scroll-snap-align:start}.cd-f{flex-direction:column;align-items:stretch;margin-top:32px}}
+html:has(#folha[open]){overflow:hidden}
+#folha{width:100%;height:100vh;height:100dvh;margin:0;background:var(--ink);color:#fff}
+#folha[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.f-t{display:flex;align-items:center;gap:16px;padding:10px var(--g)}.f-t h2{flex:1;color:#fff;font-size:20px;line-height:1.2}.f-t span{font-size:15px;white-space:nowrap}
+.f-t button{min-height:44px;padding:0 4px;border:0;background:none;color:#fff;font:500 15px Montserrat,Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.f-p{position:relative;display:flex;align-items:center;gap:16px;overflow-x:auto;overscroll-behavior:contain;scroll-snap-type:x mandatory;padding-inline:50vw;scrollbar-width:none}.f-p::-webkit-scrollbar{display:none}
+.f-p img{flex:none;height:auto;width:min(92vw,calc((100vh - 150px)*var(--r)));width:min(92vw,calc((100dvh - 150px)*var(--r)));max-width:none;max-height:none;aspect-ratio:var(--r);background:#3a332e;scroll-snap-align:center;scroll-snap-stop:always}
+.f-b{display:flex;justify-content:center;gap:10px;padding:12px var(--g) max(14px,env(safe-area-inset-bottom))}
+#folha .f-b .btn{margin:0;font-family:inherit;padding-inline:20px}#folha .f-b .linha:not(:hover){background:none;color:#fff}.f-b button:disabled{opacity:.4;cursor:default}
+@media(max-width:600px){.f-b{gap:8px}#folha .f-b .btn{padding-inline:12px;font-size:14px}.f-b a{flex:1}}
+</style>
+<section class="band" id="cardapios"><div class="wrap">
+  <h2>Cardápios que dão vontade de pedir</h2>
+  <p class="lead">Cada um nasce da identidade da marca, com as cores, as fontes e o jeito dela. Escolha um modelo e folheie as páginas.</p>
+  <div class="cds" id="cds"></div>
+  <div class="cd-f"><p>Cardápio digital com até 10 páginas por R$&nbsp;120, somado à sua identidade visual. Nos pacotes Presença e Máximo, ele já está incluso.</p><a class="btn terra" data-w="Olá, Thaís! Vi os modelos de cardápio no site e quero um para a minha marca.">Quero o meu cardápio</a></div>
+</div></section>
+<dialog id="folha" class="esc" aria-labelledby="f-n">
+  <div class="f-t"><h2 id="f-n"></h2><span id="f-c" aria-live="polite"></span><button type="button" id="f-x">Fechar</button></div>
+  <div class="f-p" id="f-p" tabindex="0" role="group" aria-label="Páginas do cardápio"></div>
+  <div class="f-b"><button type="button" class="btn linha" id="f-a">Anterior</button><a class="btn claro" id="f-w" target="_blank" rel="noopener">Quero um assim</a><button type="button" class="btn linha" id="f-d">Próxima</button></div>
+</dialog>
 
 <style>
 .proc{background:var(--oliva);color:#fff}.proc h2{color:#fff}
@@ -329,6 +365,12 @@ const COM_VIDEO=[
 ];
 const PROJETOS=[
 ];
+/* modelos de cardápio: nome, segmento, pasta/arquivo em img/cardapios, nº de páginas, altura da página (largura 900), cor de fundo, 2 páginas que aparecem atrás da capa */
+const CARDAPIOS=[
+ ['Encanto Dossiê','Confeitaria: bolos, docinhos e kits festa','encanto',8,1273,'#D3938C',[5,7]],
+ ['Dona Xixa','Gastronomia: pizzas, calzones, salgados e doces','donaxixa',13,1273,'#0F3D2C',[2,5]],
+ ['Renata Araújo','Confeitaria artística: doces finos','renata',11,1600,'#E3C3A5',[2,8]]
+];
 /* =============================== */
 const $=id=>document.getElementById(id), agora=Date.now();
 const fase=agora<Date.parse(FIM_VIRADA)?'virada':agora<Date.parse(FIM_ANO)?'ano':'agenda', promo=fase==='virada';
@@ -354,6 +396,9 @@ const DESTAQUE=`<figure class="dip larga"><div class="trio">
 </div><figcaption><b>${n}</b>${g}</figcaption></figure>`).join('');
 $('proj').innerHTML=DESTAQUE+PROJETOS.map(([n,s,a,b,d])=>`<figure class="dip"><div class="par">${[[a,'identidade visual'],[b,d]].map(([f,t])=>`<button type="button" aria-label="Ampliar ${n}: ${t}"><img src="img/${f}.webp" width="1080" height="1350" loading="lazy" alt="${n}: ${t}"></button>`).join('')}</div><figcaption><b>${n}</b>${s}</figcaption></figure>`).join('')
 +`<div class="vez${PROJETOS.length%2?'':' larga'}"><p>A próxima marca aqui pode ser a sua.</p><a class="btn terra" data-w="Olá, Thaís! Vi os projetos no site e quero criar a minha marca.">Começar a minha</a></div>`;
+const pag=(f,i)=>`img/cardapios/${f}-${i}.webp`;
+$('cds').innerHTML=CARDAPIOS.map(([n,g,f,q,h,cor,tras],k)=>`<article class="cd"><button type="button" class="pal" style="background:${cor}" data-cd="${k}" aria-label="Folhear o cardápio ${n}">${[...tras,1].map(i=>`<img src="${pag(f,i)}" width="900" height="${h}" loading="lazy" alt="">`).join('')}</button>
+<h3>${n}</h3><p>${g}</p><button type="button" class="btn terra" data-cd="${k}" aria-label="Folhear o cardápio ${n}, ${q} páginas">Folhear as ${q} páginas</button></article>`).join('');
 for(const a of document.querySelectorAll('[data-w]')){a.href='https://wa.me/5575982447993?text='+encodeURIComponent(a.dataset.w);a.target='_blank';a.rel='noopener'}
 /* o zero do 2027: fogo de artifício em linhas */
 $('zero').innerHTML='<g id="gira">'+Array.from({length:20},(_,k)=>{const t=k*Math.PI/10,C=Math.cos(t),S=Math.sin(t),q=d=>`${(C*d).toFixed(1)} ${(S*d).toFixed(1)}`;return `<path pathLength="1" stroke="#EDE6D0" stroke-width="8" stroke-linecap="round" d="M${q(48)}L${q(k%2?76:93)}"/>`}).join('')+'</g>';
@@ -395,6 +440,17 @@ $('zoom').addEventListener('close',()=>{zv.pause();if(!zv.hidden&&!parado)mini.p
 const parado=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!parado){const o=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!$('zoom').open)e.target.play().catch(()=>{});else e.target.pause()}},{threshold:.35});for(const m of $('proj').querySelectorAll('video'))o.observe(m)}
 $('zx').onclick=()=>$('zoom').close();$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()};
+/* folhear cardápio */
+{const d=$('folha'),t=$('f-p');let q=0,at=0;
+const conta=()=>{const m=t.scrollLeft+t.clientWidth/2;let b=1e9;[...t.children].forEach((e,i)=>{const x=Math.abs(e.offsetLeft+e.offsetWidth/2-m);if(x<b){b=x;at=i}});$('f-c').textContent=`${at+1} de ${q}`;$('f-a').disabled=!at;$('f-d').disabled=at===q-1};
+const vai=(i,b)=>{const e=t.children[Math.max(0,Math.min(q-1,i))];t.scrollTo({left:e.offsetLeft+e.offsetWidth/2-t.clientWidth/2,behavior:b||(parado?'auto':'smooth')})};
+$('cds').onclick=e=>{const b=e.target.closest('[data-cd]');if(!b)return;const [n,,f,k,h]=CARDAPIOS[b.dataset.cd];q=k;$('f-n').textContent=n;
+ t.style.setProperty('--r',900/h);t.innerHTML=Array.from({length:q},(_,i)=>`<img src="${pag(f,i+1)}" width="900" height="${h}" ${i>1?'loading="lazy" ':''}alt="Cardápio ${n}, página ${i+1}">`).join('');
+ $('f-w').href='https://wa.me/5575982447993?text='+encodeURIComponent(`Olá, Thaís! Vi no site o cardápio da ${n} e quero um nesse estilo para a minha marca.`);
+ d.showModal();vai(0,'instant');conta();t.focus({preventScroll:true})};
+t.addEventListener('scroll',conta,{passive:true});addEventListener('resize',()=>{if(d.open)vai(at,'instant')});
+$('f-a').onclick=()=>vai(at-1);$('f-d').onclick=()=>vai(at+1);$('f-x').onclick=()=>d.close();
+d.onkeydown=e=>{const p={ArrowLeft:-1,ArrowRight:1}[e.key];if(p){e.preventDefault();vai(at+p)}}}
 /* atalhos do cabeçalho: marca a seção que está na tela */
 {const nav=$('atalhos'),as=[...nav.children],topo=document.querySelector('.top');let at=null,pede=0;
 if(fase==='agenda')as[0].textContent='Agenda';
