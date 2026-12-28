@@ -63,6 +63,7 @@ a{color:inherit}
 .pulsa #zero{animation:pulsa 1.1s cubic-bezier(.2,.9,.3,1)}@keyframes pulsa{35%{transform:scale(1.2) rotate(18deg)}}
 #vb{position:relative;overflow:hidden}#vb::after{content:"";position:absolute;inset:-20% auto -20% 0;width:38%;background:linear-gradient(90deg,transparent,rgba(191,147,111,.42),transparent);transform:translateX(-120%) skewX(-18deg);pointer-events:none}
 .brilha #vb{animation:pop .7s ease-out}.brilha #vb::after{animation:luz .95s ease-in-out}
+#gira{transform-box:fill-box;transform-origin:center;animation:gira 24s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
 @keyframes pop{40%{transform:scale(1.06)}}@keyframes luz{to{transform:translateX(300%) skewX(-18deg)}}
 .virada h2{color:#fff;font-size:clamp(21px,2.1vw,29px);line-height:1.15}
 .virada p{font-weight:500;font-size:15px;line-height:1.4}.virada h2+p{margin-top:8px;text-wrap:balance}.virada .btn{grid-column:-2/-1}
@@ -286,27 +287,34 @@ $('proj').innerHTML=DESTAQUE+PROJETOS.map(([n,s,a,b,d])=>`<figure class="dip"><d
 +`<div class="vez${PROJETOS.length%2?'':' larga'}"><p>A próxima marca aqui pode ser a sua.</p><a class="btn terra" data-w="Olá, Thaís! Vi os projetos no site e quero criar a minha marca.">Começar a minha</a></div>`;
 for(const a of document.querySelectorAll('[data-w]')){a.href='https://wa.me/5575982447993?text='+encodeURIComponent(a.dataset.w);a.target='_blank';a.rel='noopener'}
 /* o zero do 2027: fogo de artifício em linhas */
-$('zero').innerHTML=Array.from({length:20},(_,k)=>{const t=k*Math.PI/10,C=Math.cos(t),S=Math.sin(t),q=d=>`${(C*d).toFixed(1)} ${(S*d).toFixed(1)}`;return `<path pathLength="1" stroke="#EDE6D0" stroke-width="8" stroke-linecap="round" d="M${q(48)}L${q(k%2?76:93)}"/>`}).join('');
+$('zero').innerHTML='<g id="gira">'+Array.from({length:20},(_,k)=>{const t=k*Math.PI/10,C=Math.cos(t),S=Math.sin(t),q=d=>`${(C*d).toFixed(1)} ${(S*d).toFixed(1)}`;return `<path pathLength="1" stroke="#EDE6D0" stroke-width="8" stroke-linecap="round" d="M${q(48)}L${q(k%2?76:93)}"/>`}).join('')+'</g>';
 /* animação do banner */
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 const bn=$('promocao'),cv=$('fogos'),cx=cv.getContext('2d'),CORES=['#EDE6D0','#EDE6D0','#D9B08C','#A54F35'],espera=ms=>new Promise(ok=>setTimeout(ok,ms));
-let P=[],rodando=0,ant=0,vis=true;
+let P=[],rodando=0,ant=0,vis=true,prox=0;
 const tam=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=bn.clientWidth*d;cv.height=bn.clientHeight*d;cx.setTransform(d,0,0,d,0,0)};
 const quadro=t=>{const dt=Math.min((t-ant)/1000,.04);ant=t;cx.clearRect(0,0,bn.clientWidth,bn.clientHeight);
  P=P.filter(p=>(p.v+=dt)<p.d);
- for(const p of P){const f=Math.exp(-1.9*dt);p.vx*=f;p.vy=p.vy*f+34*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const k=1-p.v/p.d,c=.075;cx.globalAlpha=Math.min(1,k*1.8)*p.a;cx.strokeStyle=p.c;cx.lineWidth=p.w;cx.lineCap='round';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*c,p.y-p.vy*c);cx.stroke()}
- if(P.length)requestAnimationFrame(quadro);else{rodando=0;cx.clearRect(0,0,bn.clientWidth,bn.clientHeight)}};
+ /* faíscas subindo o tempo todo */
+ if((prox-=dt)<=0){prox=Math.min(.16,90/bn.clientWidth);P.push({x:Math.random()*bn.clientWidth,y:bn.clientHeight+8,vx:(Math.random()-.5)*26,vy:-(60+Math.random()*70),v:0,d:2+Math.random()*1.6,c:CORES[Math.random()*3|0],w:2.5,a:.5,s:1})}
+ for(const p of P){if(!p.s){const f=Math.exp(-1.9*dt);p.vx*=f;p.vy=p.vy*f+34*dt}p.x+=p.vx*dt;p.y+=p.vy*dt;const k=1-p.v/p.d,c=.075;cx.globalAlpha=Math.min(1,k*1.8)*p.a;cx.strokeStyle=p.c;cx.lineWidth=p.w;cx.lineCap='round';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*c,p.y-p.vy*c);cx.stroke()}
+ if(vis)requestAnimationFrame(quadro);else rodando=0};
+const liga=()=>{if(!rodando){rodando=1;ant=performance.now();requestAnimationFrame(quadro)}};
 const estoura=(x,y,n,f,a)=>{for(let k=0;k<n;k++){const t=k*2*Math.PI/n+Math.random()*.12,v=f*(k%2?.62:1)*(.85+Math.random()*.3);P.push({x,y,vx:Math.cos(t)*v,vy:Math.sin(t)*v,v:0,d:1.1+Math.random()*.7,c:CORES[k%4],w:k%2?2:3,a})}
- if(!rodando){rodando=1;ant=performance.now();requestAnimationFrame(quadro)}};
-const show=async()=>{tam();const b=bn.getBoundingClientRect(),z=$('zero').getBoundingClientRect(),W=b.width,H=b.height;
+ liga()};
+const show=async()=>{const b=bn.getBoundingClientRect(),z=$('zero').getBoundingClientRect(),W=b.width,H=b.height;
  estoura(z.left-b.left+z.width/2,z.top-b.top+z.height/2,36,Math.max(330,W*.3),1);await espera(330);
  estoura(W*.63,H*.3,24,230,.6);await espera(300);estoura(W*.94,H*.62,28,270,.8)};
 const classe=(c,ms)=>{bn.classList.add(c);setTimeout(()=>bn.classList.remove(c),ms)};
 const conta=()=>{if(!promo)return;const e=$('val'),fim=e.innerHTML,t0=performance.now();e.style.minWidth=e.offsetWidth+'px';const g=t=>{const k=Math.min((t-t0)/900,1);if(k<1){e.textContent='R$\u00a0'+Math.round(130*(1-(1-k)**3));requestAnimationFrame(g)}else e.innerHTML=fim};requestAnimationFrame(g)};
-new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(bn);
+new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis)liga()}).observe(bn);
+tam();new ResizeObserver(tam).observe(bn);
+const ativo=async()=>{while(!vis||document.hidden)await espera(300)};
 (async()=>{await document.fonts.ready;while(document.hidden)await espera(300);
  classe('toca',2600);await espera(1400);show();conta();await espera(1100);classe('brilha',1000);
- for(let n=0;n<6;){await espera(6500);if(vis&&!document.hidden){n++;classe('pulsa',1200);await espera(250);show();await espera(900);classe('brilha',1000)}}})();
+ /* sem fim: fogos menores entre uma virada 2026 → 2027 e outra */
+ for(;;){for(let k=0;k<3;k++){await espera(1900);await ativo();estoura(bn.clientWidth*(.12+Math.random()*.8),bn.clientHeight*(.2+Math.random()*.5),22,190+Math.random()*90,.65);if(k===1)classe('brilha',1000);else classe('pulsa',1200)}
+ await espera(1700);await ativo();classe('toca',2600);await espera(1400);show();await espera(1100);classe('brilha',1000)}})();
 }
 /* ampliar */
 const zv=$('zvid');let mini;
