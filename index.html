@@ -259,6 +259,7 @@ html:has(#carr[open]){overflow:hidden}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .c-pe{padding:14px 22px max(16px,env(safe-area-inset-bottom));background:#F6F1E2;border-top:1px solid var(--nude)}
 .c-pe p{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.c-pe .tt{font-weight:700;font-size:17px}.c-pe .tt b{font-size:28px;letter-spacing:-.02em;line-height:1.3}
+.c-ok{flex:1;overflow-y:auto;padding:clamp(28px,8vw,48px) 22px;display:flex;flex-direction:column;gap:14px}.c-ok h3{font-size:30px;line-height:1.12;letter-spacing:-.02em;color:var(--terracota)}.c-ok p{font-size:17px}.c-ok .btn{width:100%}.c-ok .linha{border-color:var(--terracota);background:none;color:#8E3F29}
 .c-pe .btn{width:100%;margin-top:12px!important}.c-pe .er{color:#8E2F1B;font-weight:700;margin-top:8px}
 </style>
 <dialog id="carr" aria-labelledby="ct">
@@ -276,7 +277,8 @@ html:has(#carr[open]){overflow:hidden}
     <h3>Observações</h3>
     <label class="cp">Quer contar mais alguma coisa? (opcional)<textarea id="fo"></textarea></label>
   </form>
-  <div class="c-pe"><div aria-live="polite"><p class="tt"><span>Total</span><b id="tt"></b></p><p><span>Entrada de 50%</span><span id="te"></span></p><p class="er" id="er" role="alert" hidden></p></div>
+  <div class="c-ok" id="ok" tabindex="-1" hidden><h3>Falta só enviar no WhatsApp</h3><p>O seu pedido <b id="on"></b> está escrito na conversa com a Thaís. Toque em enviar por lá para ela receber.</p><a class="btn terra" id="oa" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a><button type="button" class="btn linha" id="onovo">Fazer outro pedido</button></div>
+  <div class="c-pe" id="cpe"><div aria-live="polite"><p class="tt"><span>Total</span><b id="tt"></b></p><p><span>Entrada de 50%</span><span id="te"></span></p><p class="er" id="er" role="alert" hidden></p></div>
   <a class="btn terra" id="env" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a></div>
 </dialog>
 
@@ -370,13 +372,14 @@ $('zx').onclick=()=>$('zoom').close();$('zoom').onclick=e=>{if(e.target===$('zoo
 /* ===== carrinho ===== */
 {
 const AD={naming:{n:'Naming',v:100,d:'até 10 opções de nome'},urgencia:{n:'Urgência',v:50,d:'entrega em 7 a 10 dias úteis, conforme a agenda'}};
-let c={pk:'',ad:[]};
+const novoN=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return 'S'+z(d.getDate())+z(d.getMonth()+1)+z(d.getFullYear()%100)+'-'+String(Math.floor(Math.random()*9000)+1000)};
+let c={pk:'',ad:[]},num=novoN();
 try{const g=JSON.parse(localStorage.getItem('carrinho'));if(g&&Array.isArray(g.ad))c={pk:PACOTES.some(p=>p.n===g.pk)?g.pk:'',ad:g.ad.filter(a=>Object.hasOwn(AD,a))}}catch{}
 const preco=p=>promo?p.por:p.de, pac=()=>PACOTES.find(p=>p.n===c.pk), itens=p=>[...LOGOS,...p.i,...FINAL,'3 rodadas de ajustes'], BONUS='5 capas para Destaques do Instagram e marca d’água';
 const total=()=>(pac()?preco(pac()):0)+c.ad.reduce((t,a)=>t+AD[a].v,0);
 $('cpk').innerHTML=PACOTES.map(p=>`<label class="op"><input type="radio" name="pk" value="${p.n}"><span>${p.n}</span><b>${promo?`<s>${rs(p.de)}</s>`:''}${rs(preco(p))}</b></label>`).join('');
 $('cad').innerHTML=Object.entries(AD).map(([k,a])=>`<label class="op"><input type="checkbox" name="ad" value="${k}"><span>${a.n}<small>${a.d}</small></span><b>+ ${rs(a.v)}</b></label>`).join('');
-const mensagem=()=>{const p=pac(),t=total(),val=i=>$(i).value.trim(),L=['Olá, Thaís! Montei o meu pedido pelo site e quero fechar a minha Identidade Visual.','','*MEU PEDIDO*',''];
+const mensagem=()=>{const p=pac(),t=total(),val=i=>$(i).value.trim(),L=['Olá, Thaís! Montei o meu pedido pelo site e quero fechar a minha Identidade Visual.','','*MEU PEDIDO*','','*Pedido nº:* '+num];
  L.push('*Nome:* '+val('fn'));if(val('fm'))L.push('*Marca:* '+val('fm'));if(val('fs'))L.push('*Segmento:* '+val('fs'));
  L.push('',`*Pacote ${p.n}:* ${rs(preco(p))}`);if(promo)L.push(`(Promoção de Ano Novo: de ${rs(p.de)} por ${rs(p.por)})`);
  L.push('','*O que está incluso:*',...itens(p).map(x=>'• '+x),'• Bônus: '+BONUS);
@@ -397,13 +400,17 @@ const pinta=()=>{const p=pac(),q=(p?1:0)+c.ad.length;
  try{localStorage.setItem('carrinho',JSON.stringify(c))}catch{}
  link()};
 const link=()=>{$('er').hidden=true;$('env').href=pac()?'https://wa.me/5575982447993?text='+encodeURIComponent(mensagem()):'#'};
-const abre=()=>{pinta();$('carr').showModal();$('cf').scrollTop=0};
+/* depois de enviar: guarda o link do pedido e deixa o carrinho limpo para a próxima pessoa */
+const tela=ok=>{$('ok').hidden=!ok;$('cf').hidden=$('cpe').hidden=ok;$('ct').textContent=ok?'Pedido pronto':'Seu pedido'};
+const limpa=()=>{c={pk:'',ad:[]};num=novoN();$('cf').reset();$('cd').open=false;pinta()};
+const abre=()=>{tela(false);pinta();$('carr').showModal();$('cf').scrollTop=0};
 $('abre').onclick=abre;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pk],[data-ad]');if(!b)return;if(b.dataset.pk)c.pk=b.dataset.pk;else if(!c.ad.includes(b.dataset.ad))c.ad.push(b.dataset.ad);abre()});
 $('cf').addEventListener('input',e=>{const i=e.target;if(i.name==='pk')c.pk=i.value;if(i.name==='ad')c.ad=Object.keys(AD).filter(k=>$('cf').querySelector(`[value=${k}]`).checked);if(i.name==='pk'||i.name==='ad')pinta();else link()});
 $('cf').onsubmit=e=>e.preventDefault();
 $('env').onclick=e=>{const falta=!pac()?['Escolha um pacote para continuar.',$('cf').querySelector('[name=pk]')]:!$('fn').value.trim()?['Escreva o seu nome para enviar o pedido.',$('fn')]:0;
- if(falta){e.preventDefault();$('er').textContent=falta[0];$('er').hidden=false;falta[1].focus();falta[1].scrollIntoView({block:'center'})}else $('env').href='https://wa.me/5575982447993?text='+encodeURIComponent(mensagem())};
+ if(falta){e.preventDefault();$('er').textContent=falta[0];$('er').hidden=false;falta[1].focus();falta[1].scrollIntoView({block:'center'})}else{const u='https://wa.me/5575982447993?text='+encodeURIComponent(mensagem());$('env').href=u;$('oa').href=u;$('on').textContent='nº '+num;setTimeout(()=>{limpa();tela(true);$('ok').focus()},400)}};
+$('onovo').onclick=()=>{$('carr').close();$('pacotes').scrollIntoView()};
 $('cx').onclick=()=>$('carr').close();$('carr').onclick=e=>{if(e.target===$('carr'))$('carr').close()};
 pinta();
 }
