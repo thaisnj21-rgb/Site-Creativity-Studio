@@ -259,6 +259,7 @@ html:has(#carr[open]){overflow:hidden}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .c-pe{padding:14px 22px max(16px,env(safe-area-inset-bottom));background:#F6F1E2;border-top:1px solid var(--nude)}
 .c-pe p{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.c-pe .tt{font-weight:700;font-size:17px}.c-pe .tt b{font-size:28px;letter-spacing:-.02em;line-height:1.3}
+.lp{display:block;min-height:44px;margin:4px auto -6px;padding:0 14px;border:0;background:none;color:var(--ink);font:500 15px Montserrat,Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.lp:hover,.lp.sim{color:#8E3F29}.lp.sim{font-weight:700}
 .c-ok{flex:1;overflow-y:auto;padding:clamp(28px,8vw,48px) 22px;display:flex;flex-direction:column;gap:14px}.c-ok h3{font-size:30px;line-height:1.12;letter-spacing:-.02em;color:var(--terracota)}.c-ok p{font-size:17px}.c-ok .btn{width:100%}.c-ok .linha{border-color:var(--terracota);background:none;color:#8E3F29}
 .c-pe .btn{width:100%;margin-top:12px!important}.c-pe .er{color:#8E2F1B;font-weight:700;margin-top:8px}
 </style>
@@ -279,7 +280,7 @@ html:has(#carr[open]){overflow:hidden}
   </form>
   <div class="c-ok" id="ok" tabindex="-1" hidden><h3>Falta só enviar no WhatsApp</h3><p>O seu pedido <b id="on"></b> está escrito na conversa com a Thaís. Toque em enviar por lá para ela receber.</p><a class="btn terra" id="oa" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a><button type="button" class="btn linha" id="onovo">Fazer outro pedido</button></div>
   <div class="c-pe" id="cpe"><div aria-live="polite"><p class="tt"><span>Total</span><b id="tt"></b></p><p><span>Entrada de 50%</span><span id="te"></span></p><p class="er" id="er" role="alert" hidden></p></div>
-  <a class="btn terra" id="env" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a></div>
+  <a class="btn terra" id="env" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a><button type="button" class="lp" id="lp">Limpar carrinho</button></div>
 </dialog>
 
 <script>
@@ -399,7 +400,7 @@ const pinta=()=>{const p=pac(),q=(p?1:0)+c.ad.length;
  for(const b of document.querySelectorAll('[data-ad]'))b.textContent=c.ad.includes(b.dataset.ad)?'Ver pedido':'Adicionar';
  try{localStorage.setItem('carrinho',JSON.stringify(c))}catch{}
  link()};
-const link=()=>{$('er').hidden=true;$('env').href=pac()?'https://wa.me/5575982447993?text='+encodeURIComponent(mensagem()):'#'};
+const link=()=>{$('er').hidden=true;lpNormal();$('lp').hidden=vazio();$('env').href=pac()?'https://wa.me/5575982447993?text='+encodeURIComponent(mensagem()):'#'};
 /* depois de enviar: guarda o link do pedido e deixa o carrinho limpo para a próxima pessoa */
 const tela=ok=>{$('ok').hidden=!ok;$('cf').hidden=$('cpe').hidden=ok;$('ct').textContent=ok?'Pedido pronto':'Seu pedido'};
 const limpa=()=>{c={pk:'',ad:[]};num=novoN();$('cf').reset();$('cd').open=false;pinta()};
@@ -410,6 +411,10 @@ $('cf').addEventListener('input',e=>{const i=e.target;if(i.name==='pk')c.pk=i.va
 $('cf').onsubmit=e=>e.preventDefault();
 $('env').onclick=e=>{const falta=!pac()?['Escolha um pacote para continuar.',$('cf').querySelector('[name=pk]')]:!$('fn').value.trim()?['Escreva o seu nome para enviar o pedido.',$('fn')]:0;
  if(falta){e.preventDefault();$('er').textContent=falta[0];$('er').hidden=false;falta[1].focus();falta[1].scrollIntoView({block:'center'})}else{const u='https://wa.me/5575982447993?text='+encodeURIComponent(mensagem());$('env').href=u;$('oa').href=u;$('on').textContent='nº '+num;setTimeout(()=>{limpa();tela(true);$('ok').focus()},400)}};
+/* limpar carrinho: pede um segundo toque para confirmar */
+let tl;const lpNormal=()=>{clearTimeout(tl);$('lp').classList.remove('sim');$('lp').textContent='Limpar carrinho'};
+const vazio=()=>!c.pk&&!c.ad.length&&!['fn','fm','fs','fo'].some(i=>$(i).value.trim());
+$('lp').onclick=()=>{if(!$('lp').classList.contains('sim')){$('lp').classList.add('sim');$('lp').textContent='Toque de novo para limpar tudo';tl=setTimeout(lpNormal,4000);return}limpa();$('cf').scrollTop=0;$('cx').focus()};
 $('onovo').onclick=()=>{$('carr').close();$('pacotes').scrollIntoView()};
 $('cx').onclick=()=>$('carr').close();$('carr').onclick=e=>{if(e.target===$('carr'))$('carr').close()};
 pinta();
